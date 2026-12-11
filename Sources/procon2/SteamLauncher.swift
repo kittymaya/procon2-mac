@@ -34,6 +34,7 @@ enum SteamLauncher {
         process.executableURL = URL(fileURLWithPath: steamBinary)
         var env = ProcessInfo.processInfo.environment
         env["SDL_GAMECONTROLLERCONFIG"] = sdlMapping
+        env["SDL_JOYSTICK_MFI"] = "0"
         process.environment = env
         process.standardOutput = FileHandle.nullDevice
         process.standardError = FileHandle.nullDevice
